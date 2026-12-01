@@ -1,5 +1,7 @@
 import numpy as np
 
+N_USERS, N_ITEMS = 943, 1682
+
 # function to get rmse using predicted value and true (actual val)
 def rmse(pred, truth):
   # root mean squared error, measured in stars.
