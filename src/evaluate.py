@@ -1,3 +1,5 @@
+import numpy as np
+
 # function to get rmse using predicted value and true (actual val)
 def rmse(pred, truth):
   # root mean squared error, measured in stars.
