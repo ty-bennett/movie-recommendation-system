@@ -1,4 +1,4 @@
-# movie-recommnendation-system
+# movie-recommendation-system
 
 ## Team Name: Group 1
 ## Members:
