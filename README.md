@@ -2,12 +2,12 @@
 
 ![Test error of every model we built](figures/hero.png)
 
-**Our best model predicts hidden ratings to within 0.93 stars (RMSE), 2.7% better than the best simple average, and without being told any genres it discovered a "wholesome family classics vs. nerdy action sci-fi" taste factor.**
+**Our best model (iterative SVD with k = 2) gets a test RMSE of 0.93 stars, which is 2.7% better than the best average-based baseline, and without being told any genres it picked up a "family classics vs. sci-fi action" factor on its own.**
 
 ## The question
 
 Can you predict what someone will like from what everyone else
-likes? We use 100,000 MovieLens ratings that 943 users gave to 1,682 movies to see how close linear algebra can get.
+likes? We wanted to see how well you can guess a rating for a movie someone hasn't rated yet, using only the ratings that 943 users gave to 1,682 movies in MovieLens 100K.
 
 ## The idea
 
@@ -22,7 +22,7 @@ build any model.
 ## Results
 
 1. **Low rank beats averages, but only with the baseline
-subtracted.** Filling the gaps with movie averages never beats the baseline on validation (best 0.9934 vs. 0.9731), but the SVD of the deviations from the baseline beats it at every rank (best 0.9492 at k = 15).
+subtracted.** When we filled the gaps with movie averages and took the SVD, it never beat the baseline on validation (0.9934 vs. 0.9731), but taking the SVD of what the baseline missed beat it at every k we tried, with the best at k = 15 (0.9492).
 
 ![Test error against k](figures/rmse_vs_k.png)
 
@@ -30,8 +30,8 @@ subtracted.** Filling the gaps with movie averages never beats the baseline on v
 
 ## Limitations
 
-- With only 10 ratings, a new user mostly gets the same crowd favorites as everyone else: 9 of our top 10 recommendations were also in the baseline's top 10.
-- A user with no ratings gets no predictions at all, because their user effect is undefined.
+- We only rated 10 movies ourselves, and 9 of our top 10 picks were the same as the baseline's, so a new user doesn't get much personalization at first.
+- If a user hasn't rated anything yet, the model can't predict anything for them, since their user effect comes out as NaN.
 
 ## How to run it
 
@@ -51,7 +51,7 @@ by another of lower rank, Psychometrika 1, 211-218.
 
 ## Use of AI tools
 
-We used Claude (Anthropic) for Milestone 5 to tidy the repository, add the title and "What we found" cells to the notebooks, and fill in this README from the course template.
+We used Claude (Anthropic) to help with Milestone 5: cleaning up the repo, adding the title and "What we found" cells to each notebook, and filling in this README. We checked the numbers in it against our notebook output.
 
 ## About
 
